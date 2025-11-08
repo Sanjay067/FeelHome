@@ -1,0 +1,47 @@
+<%layout('/layouts/boilerplate.ejs')%>
+    <div>
+        <form action="/listings/post" method="post" class="needs-validation" novalidate>
+          <div class="column col-8 offset-2">
+            <h2>Create New Listing</h2>
+
+           <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input type="text" class="form-control" id="title" placeholder="eg.Beach view" name="title" required>
+
+           </div>
+            <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" rows="3" required name="description"></textarea>
+            </div>
+
+            <div class="mb-3">
+             <label for="Image" class="form-label">Image</label>
+             <input type="text" class="form-control" placeholder="url/image-link" name="url">
+            </div>
+
+            <div class="mb-3">
+               <label for="price" class="form-label">Price</label>
+               <input type="number" placeholder="1200" name="price" id="price" class="form-control" required>
+            </div>
+
+
+            <div class="row">
+
+                <div class="mb-3 col-md-5 ">
+                   <label for="country" class="form-label">Country</label>
+                   <input type="text" placeholder="India" name="country" id="country" class="form-control" required>
+                </div>
+
+                <div class="mb-3  col-md-7">
+                  <label for="Location" class="form-label">Loaction</label>
+                  <input type="text" placeholder="Ooty,Tamilnadu" name="location" id="Location" class="form-control" required>
+                </div>
+
+            </div>
+            <div>
+            <button class="btn btn-success offset-3 w-50 mb-4" type="submit">Submit</button>
+            </div>
+          </div>
+        </form>
+    </div>
+ 

@@ -1,0 +1,102 @@
+<%layout('layouts/boilerplate.ejs')%>
+    <br>
+    <h2 class="text-center">
+        <%=record.title%>
+    </h2><br>
+    <div class="show-container">
+        <div class="show-specific">
+            <div class="show-listing ">
+                <div class="show-listing-img"><img src="<%=record.image.url%>" alt="img" class="show-card-img card">
+                </div>
+                <div class="show-listing-content">
+                    <p>Owned by <%=record.owner.username%>
+                    </p>
+                    <p>
+                        <%=record.description%>
+                    </p>
+                    <p>&#8377;<%=record.price.toLocaleString('en-IN')%></p>
+                    <p>
+                        <%=record.location%>
+                    </p>
+                    <p>
+                        <%=record.country%>
+                    </p>
+                </div>
+                <div class="row">
+                    <%if(currUser &&currUser._id.toString()===userId.toString()){%>
+                        <form action="/listings/edit/<%=record.id %>" method="get" class="col ml-0">
+                            <button class="btn btn-success col-5">Edit</button>
+                        </form>
+                        <form action="/listings/delete/<%=record.id%>?_method=DELETE" method="post" class="col">
+                            <button class="btn btn-warning col-5" style="color: white;font-weight:700;">Delete</button>
+                        </form>
+                        <% } %>
+                            <form action="/listings/read/<%=record.id%>/reviews" method="post" class="needs-validation"
+                                novalidate>
+                                <h2>Rate Us</h2>
+                                <div class="mb-3">
+                                    <!-- <label for="rating" class="form-label">Rating</label> -->
+                                    <!-- <input type="range" class="form-range" id="rating"  name="rating" min="1" max="5" value="3" required> -->
+                                </div>
+                                <fieldset class="starability-coinFlip">
+                                    <input type="radio" id="no-rate" class="input-no-rate" name="rating" value="0"
+                                        checked aria-label="No rating." />
+                                    <input type="radio" id="first-rate1" name="rating" value="1" required />
+                                    <label for="first-rate1" title="Terrible">1 star</label>
+                                    <input type="radio" id="first-rate2" name="rating" value="2" />
+                                    <label for="first-rate2" title="Not good">2 stars</label>
+                                    <input type="radio" id="first-rate3" name="rating" value="3" />
+                                    <label for="first-rate3" title="Average">3 stars</label>
+                                    <input type="radio" id="first-rate4" name="rating" value="4" />
+                                    <label for="first-rate4" title="Very good">4 stars</label>
+                                    <input type="radio" id="first-rate5" name="rating" value="5" />
+                                    <label for="first-rate5" title="Amazing">5 stars</label>
+                                </fieldset>
+                                <div class="mb-3">
+                                    <label for="comment" class="form-label">Leave a comment</label>
+                                    <textarea name="comment" class="form-control" id="comment" rows="3" name="comment"
+                                        required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-dark">Submit</button>
+                                <br><br><br><br>
+                            </form>
+                            <br>
+                </div>
+            </div>
+        </div>
+        <div class="text-center reviews-container">
+            <div class="reviews-header">
+                <% if (record.reviews.length==0) { %>
+
+                    <% } else { %>
+                        <div class="ms-3 text-center">
+                            <h3>All reviews</h3>
+                            <% } %>
+                        </div>
+                        <div class="all-reviews">
+                            <% for(review of allReviews) {%>
+                                <div class="card mb-3 review-card">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <p class="col"></p>
+                                            <p class="col">@<%=review.username%>
+                                            </p>
+                                            <P class="col">
+                                                <%=review.createdAt.toDateString() %>
+                                            </P>
+                                        </div>
+                                        <div class="card-text">
+                                            <p class="starability-result mx-auto" data-rating=<%=review.rating%>></p>
+                                        </div>
+                                        <p class="card-text">
+                                            <%=review.comment%>
+                                                <form
+                                                    action="/listings/read/<%=record.id%>/reviews/<%=review.id%>?_method=DELETE"
+                                                    method="post">
+                                                    <button class="btn btn-dark" type="submit">Delete</button>
+                                                </form>
+                                    </div>
+                                </div>
+                                <% } %>
+                        </div>
+            </div>

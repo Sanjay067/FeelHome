@@ -1,0 +1,121 @@
+html,.body{
+  height: 100%;
+  margin: 0px;
+}
+
+.body{
+  font-family: "Ubuntu", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.container-template{
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main{
+   flex: 1;
+}
+
+.navbar{
+    background-color: white !important;
+}
+
+/* listings */
+.card-text-link{
+    text-decoration: none;
+    color:#222222;
+}
+
+.card-text-price{
+    color:rgb(80, 77, 77);
+}
+
+.card-content{
+    display: flex;
+    flex-direction: column;
+}
+
+.all-cards{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:space-between;
+    align-items: flex-start;
+}
+
+.card-img{
+    height:300px;
+    width: 350px !important;
+}
+
+.card-img-top {
+    opacity: 1;
+}
+
+.card-img:hover{
+    opacity: 0.9;
+    box-shadow: inset;
+
+}
+
+.card{
+    margin-right:0 ;
+}
+
+/*footer */ 
+
+footer{
+    background-color:lightgreen;
+    width:100%;
+    text-align: center;
+    height:150px;
+}
+
+.fa-brands{
+    padding:10px;
+    font-size: 25px;
+    opacity:0.8;
+}
+
+
+.fa-brands:hover{
+    opacity: 1;
+}
+
+.brand{
+     font-size:18px;
+}
+
+.brand:hover{
+    color:black;
+}
+
+
+/*Show */
+
+.show-specific{
+    display: flex;
+    justify-content: center;
+}
+
+.anchor-link{
+    text-decoration: none;
+    color:white;
+    font-weight: 700;
+}
+
+
+/* reviews */
+
+.review-card{
+    width:600px !important;
+}
+
+.all-reviews{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+

@@ -1,0 +1,51 @@
+<%layout(' /layouts/boilerplate.ejs')%>
+  <div class="edit">
+    <form action="/listings/edit/<%=record.id%>?_method=PATCH" method="post">
+      <div class="column col-8 offset-2">
+        <h2>Edit the Listing</h2>
+
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" class="form-control" id="title" placeholder="eg.Beach view" name="title"
+            value="<%=record.title%>" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea class="form-control" id="description" rows="3" name="description"
+            required><%=record.description%></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="Image" class="form-label">Image</label>
+          <input type="text" class="form-control" placeholder="url/image-link" name="url" value="<%=record.image.url%>">
+        </div>
+
+        <div class="mb-3">
+          <label for="price" class="form-label">Price</label>
+          <input type="text" placeholder="1200" name="price" id="price" class="form-control" value="<%=record.price%>"
+            required>
+        </div>
+
+
+        <div class="row">
+
+          <div class="mb-3 col-md-5 ">
+            <label for="country" class="form-label">Country</label>
+            <input type="text" placeholder="India" name="country" id="country" class="form-control"
+              value="<%=record.country%>" required>
+          </div>
+
+          <div class="mb-3  col-md-7">
+            <label for="Location" class="form-label">Location</label>
+            <input type="text" placeholder="Ooty,Tamilnadu" name="location" id="Location" class="form-control"
+              value="<%=record.location%>" required>
+          </div>
+
+        </div>
+        <div>
+          <button class="btn btn-success offset-3 w-50 mb-4" type="submit">Submit</button>
+        </div>
+      </div>
+    </form>
+  </div>
